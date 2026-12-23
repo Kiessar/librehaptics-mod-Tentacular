@@ -1,0 +1,90 @@
+{
+ "out_dir": ".",
+ "name": "TentacularEventTap",
+ "guid": "dev.chris.eventforge.tentacular",
+ "variant": "LhNative",
+ "game": "tentacular",
+ "unity": "il2cpp",
+ "active_game": "pc-Tentacular",
+ "managed_dir": "",
+ "events": [
+  {
+   "index": 0,
+   "id": "TentacleLogic.BoneCollisionEvent",
+   "category": "impact",
+   "score": 0.92,
+   "tier": ""
+  },
+  {
+   "index": 1,
+   "id": "SwitchButton.TellCollision",
+   "category": "impact",
+   "score": 0.8,
+   "tier": ""
+  },
+  {
+   "index": 2,
+   "id": "SuckerGrabber.TriggerDown",
+   "category": "impact",
+   "score": 0.68,
+   "tier": ""
+  },
+  {
+   "index": 3,
+   "id": "SuckerGrabber.TriggerUp",
+   "category": "impact",
+   "score": 0.68,
+   "tier": ""
+  },
+  {
+   "index": 4,
+   "id": "StepRotate.CoreHit",
+   "category": "damage",
+   "score": 0.66,
+   "tier": ""
+  },
+  {
+   "index": 5,
+   "id": "ConstructionTargetManager.MissionFailed",
+   "category": "progression",
+   "score": 0.65,
+   "tier": ""
+  },
+  {
+   "index": 6,
+   "id": "TentacleLogic.DropAll",
+   "category": "item",
+   "score": 0.65,
+   "tier": ""
+  },
+  {
+   "index": 7,
+   "id": "BossController.EMPBlast",
+   "category": "impact",
+   "score": 0.61,
+   "tier": ""
+  },
+  {
+   "index": 8,
+   "id": "BossController.WeakPointHit",
+   "category": "damage",
+   "score": 0.61,
+   "tier": ""
+  }
+ ],
+ "player": null,
+ "runtime_files": [
+  "Evt.cs",
+  "Expr.cs",
+  "JsonShim.cs",
+  "LhClient.cs",
+  "Mapping.cs",
+  "NativeMapping.cs",
+  "NativeSink.cs",
+  "Protocol.cs",
+  "Runtime.cs",
+  "Sink.cs"
+ ],
+ "build": "dotnet build TentacularEventTap.csproj -c Release -p:Variant=LhNative",
+ "dll": "dist/LhNative/TentacularEventTap.dll"
+}

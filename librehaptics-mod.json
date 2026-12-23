@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 3,
+  "id": "pc-Tentacular",
+  "name": "Tentacular",
+  "version": "0.1.0-beta",
+  "author": "Kiessar",
+  "description": "Clean-room LibreHaptics haptics for Tentacular (Steam appid 1220100, Unity IL2CPP). EventForge-generated BepInEx plugin speaking the LH Native ABI (64-byte packets, UDP 127.0.0.1:19800 + SHM). 9 hooks, 9 LHFX rules, 9 effect tags: Sucker grab, Sucker release, Drop everything, Tentacle bump, Button pressed, Core / puzzle element hit, Boss weak point hit, EMP blast...",
+  "protocols": [
+    "LH Native"
+  ],
+  "categories": [
+    "pcvr"
+  ],
+  "targets": {
+    "pcvr": {
+      "steamAppId": 1220100,
+      "steamFolderName": "Tentacular",
+      "executableNames": [
+        "Tentacular.exe"
+      ],
+      "protonSupport": "proton",
+      "installPathHints": [
+        "steamapps/common/Tentacular"
+      ],
+      "releaseUrl": "https://github.com/Kiessar/librehaptics-mod-Tentacular/releases",
+      "modLoader": "bepinex",
+      "note": "EventForge BepInEx 6 (IL2CPP) plugin speaking the LH Native ABI (64-byte packets, UDP 127.0.0.1:19800 + Windows SHM ring; SendSetActiveGame at startup; FNV-1a effect_hash per effect tag so .lhfxpack overrides work). 9 hooks, 9 LHFX rules. Requires BepInEx 6.0.0-be.788 in the game folder with BepInEx/interop generated (offline interop build); the zip carries only TentacularEventTap.dll, dropped into BepInEx/plugins. Transport.Host/Port/UseSharedMemory/ActiveGame and the mapping path live in BepInEx/config/dev.chris.eventforge.tentacular.cfg.",
+      "detection": {
+        "matchMode": "all",
+        "versionSource": "auto",
+        "rules": [
+          {
+            "type": "file",
+            "path": "BepInEx/plugins",
+            "fileName": "TentacularEventTap.dll"
+          }
+        ]
+      },
+      "install": {
+        "steps": [
+          {
+            "kind": "mod_zip",
+            "fileName": "TentacularEventTap-0.1.0-beta.zip",
+            "assetPattern": "TentacularEventTap-*.zip",
+            "targetPath": "BepInEx/plugins",
+            "writeVersionMarker": false,
+            "downloadUrl": "https://github.com/Kiessar/librehaptics-mod-Tentacular/releases/download/v0.1.0-beta/TentacularEventTap-0.1.0-beta.zip",
+            "sha256": "289d2fdbb257172bbfd6e438644996f3114f08fd12006b316b137fdce1679ac6",
+            "version": "0.1.0-beta"
+          }
+        ]
+      },
+      "uninstall": {
+        "uninstallApk": false,
+        "removeLocalPack": true,
+        "deleteTrackedFiles": true,
+        "deleteFiles": [
+          {
+            "path": "BepInEx/plugins",
+            "fileName": "TentacularEventTap.dll"
+          }
+        ],
+        "deleteFolders": [
+          "BepInEx/config/EventForge/TentacularEventTap"
+        ]
+      }
+    }
+  }
+}
